@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Santa — Secret Santa sans serveur</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>🎁 Open Santa</h1>
+    <p class="tagline">Secret santa 100&nbsp;% client-side : rien n'est envoyé à un serveur.</p>
+
+    <!-- Mode création -->
+    <section id="setup">
+      <h2>1. Les participants</h2>
+      <div class="row">
+        <input id="name-input" type="text" placeholder="Prénom" autocomplete="off" />
+        <button id="add-name" type="button">Ajouter</button>
+      </div>
+      <ul id="name-list" class="chip-list"></ul>
+
+      <h2>2. Liens impossibles <small>(optionnel)</small></h2>
+      <p class="hint">Ex. : un couple ne doit pas s'offrir de cadeau mutuellement.</p>
+      <div class="row">
+        <select id="ex-a"></select>
+        <span>⛔</span>
+        <select id="ex-b"></select>
+        <button id="add-exclusion" type="button">Bloquer</button>
+      </div>
+      <ul id="exclusion-list" class="chip-list"></ul>
+
+      <h2>3. Mot de passe <small>(optionnel)</small></h2>
+      <p class="hint">Si renseigné, le lien seul ne suffit pas : il faudra aussi ce mot de passe (à partager séparément).</p>
+      <div class="row">
+        <input id="passphrase" type="password" placeholder="Mot de passe" autocomplete="off" />
+      </div>
+
+      <button id="generate" type="button" class="primary">Générer le lien</button>
+      <p id="setup-error" class="error"></p>
+
+      <div id="result" class="hidden">
+        <h2>4. Le lien à partager</h2>
+        <p class="hint">Même entrée → même seed → même tirage. Seed : <code id="seed-output"></code></p>
+        <div class="row">
+          <input id="link-output" type="text" readonly />
+          <button id="copy-link" type="button">Copier le lien</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mode révélation -->
+    <section id="reveal" class="hidden">
+      <h2>Quel est ton prénom ?</h2>
+      <form id="reveal-form">
+        <div class="row">
+          <input id="reveal-name" type="text" placeholder="Ton prénom" autocomplete="off" required />
+        </div>
+        <div class="row">
+          <input id="reveal-pass" type="password" placeholder="Mot de passe (si demandé)" autocomplete="off" />
+        </div>
+        <button type="submit" class="primary">Voir mon Secret Santa</button>
+      </form>
+      <p id="reveal-error" class="error"></p>
+      <div id="reveal-result" class="hidden">
+        <p><strong id="reveal-giver"></strong>, tu dois offrir un cadeau à :</p>
+        <p class="recipient">🎉 <span id="reveal-recipient"></span> 🎉</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
