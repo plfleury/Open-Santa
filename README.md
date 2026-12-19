@@ -1,0 +1,1 @@
+Open source Secret Santa for friends and everyone
